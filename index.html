@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO IDE - Kirill Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="vsc-container">
+        <!-- Левая панель иконок -->
+        <nav class="activity-bar">
+            <div class="group top">
+                <div class="item active" title="Explorer"><i class="fa-regular fa-file"></i></div>
+                <div class="item" title="Search"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <div class="item" title="Source Control"><i class="fa-solid fa-code-branch"></i></div>
+                <div class="item" title="Extensions"><i class="fa-solid fa-boxes-stacked"></i></div>
+            </div>
+            <div class="group bottom">
+                <div class="item"><i class="fa-regular fa-circle-user"></i></div>
+                <div class="item"><i class="fa-solid fa-gear"></i></div>
+            </div>
+        </nav>
+
+        <!-- Проводник файлов -->
+        <aside class="sidebar">
+            <div class="sidebar-header">EXPLORER: PROJECT</div>
+            <div class="file-explorer" id="fileTree">
+                <!-- Файлы будут здесь -->
+            </div>
+        </aside>
+
+        <!-- Основная рабочая область -->
+        <main class="workbench">
+            <header class="tabs-bar" id="tabsBar"></header>
+            <div class="breadcrumbs" id="breadcrumbs">project > src > index.html</div>
+            
+            <div class="editor-area">
+                <div id="editor-container"></div>
+            </div>
+
+            <!-- Нижняя панель (Терминал/Консоль) -->
+            <footer class="bottom-panel" id="bottomPanel">
+                <div class="panel-nav">
+                    <button class="panel-tab active" data-target="terminal">TERMINAL</button>
+                    <button class="panel-tab" data-target="output">OUTPUT</button>
+                    <button class="panel-tab" data-target="debug">DEBUG CONSOLE</button>
+                    <div class="panel-actions">
+                        <button id="clearTerm"><i class="fa-solid fa-ban"></i></button>
+                        <button id="closePanel"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="panel-content active" id="terminal-body">
+                    <div class="log-entry system">Pro IDE Terminal v3.0. Ready.</div>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Правая панель (Превью) -->
+        <section class="preview-sidebar">
+            <div class="preview-header">
+                <span>LIVE PREVIEW</span>
+                <button id="externalView" title="Open in New Tab"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            </div>
+            <iframe id="live-frame" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+        </section>
+
+        <!-- Статус-бар -->
+        
+            <div class="status-right">
+                <button class="run-btn" id="masterRun"><i class="fa-solid fa-play"></i> RUN CODE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Библиотеки -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
